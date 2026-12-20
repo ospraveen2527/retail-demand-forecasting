@@ -1,0 +1,15 @@
+# Pinned versions the project was built and tested with (Python 3.12)
+numpy==2.5.4
+pandas==3.0.6
+pyarrow==26.0.1
+lightgbm==4.7.0
+optuna==5.1.0
+shap==0.54.1
+matplotlib==3.11.2
+joblib==1.6.0
+PyYAML==6.0.3
+tabulate==0.10.0
+fastapi==0.168.1
+pydantic==2.14.4
+uvicorn==0.58.0
+streamlit==1.68.0

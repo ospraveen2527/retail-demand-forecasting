@@ -1,0 +1,36 @@
+{
+  "period": "2013-01-30 to 2013-02-26",
+  "lgbm": {
+    "wrmsse": 0.7244285202288688,
+    "mean_rmsse": 0.704649869813143,
+    "mae": 1.1302721941441884,
+    "bias": 0.055275711191954485,
+    "n_series_scored": 108
+  },
+  "naive": {
+    "wrmsse": 1.1676491285040875,
+    "mean_rmsse": 1.0366113919995283,
+    "mae": 1.7936507936507937,
+    "bias": 0.7923280423280423,
+    "n_series_scored": 108
+  },
+  "snaive": {
+    "wrmsse": 1.1200300904061018,
+    "mean_rmsse": 1.0086603776331038,
+    "mae": 1.5873015873015872,
+    "bias": 0.013227513227513227,
+    "n_series_scored": 108
+  },
+  "ma28": {
+    "wrmsse": 0.7961326443084326,
+    "mean_rmsse": 0.7417380683685563,
+    "mae": 1.1859410430839001,
+    "bias": 0.024470899470899463,
+    "n_series_scored": 108
+  },
+  "improvement_vs_snaive_pct": 35.320619826722265,
+  "coverage_80_raw": 0.8072089947089947,
+  "coverage_80_conformal": 0.8072089947089947,
+  "interval_width_conformal": 3.324743746997814,
+  "headline": "35.3% lower WRMSSE than seasonal naive; 80% interval covers 80.7%"
+}

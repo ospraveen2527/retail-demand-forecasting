@@ -1,0 +1,9 @@
+timestamp,run,config_hash,git_commit,seed,data_version,n_features,notes,cv_wrmsse_mean,cv_wrmsse_std,cv_mae_mean,ablation_worst_delta_pct,cov80_raw,cov80_conformal,best_policy,test_wrmsse,test_improvement_vs_snaive_pct,test_cov80
+2026-12-17T12:15:41,cv_global_lgbm,c697a78604,unknown,42,a6fe1e0423e6b1e2,48,,0.86054,0.12353,1.26498,,,,,,,
+2026-12-17T12:16:26,ablation,c697a78604,unknown,42,,48,"Do price and event features improve forecasts, and for which item types?",,,,8.79576,,,,,,
+2026-12-17T12:17:01,uncertainty,c697a78604,unknown,42,,48,,,,,,0.78023,0.78555,cost-optimal (P75),,,
+2026-12-17T12:17:24,final_test,c697a78604,unknown,42,e1c8ac4df3475ea9,48,,,,,,,,,0.72443,35.32062,0.80721
+2026-12-17T18:33:27,cv_global_lgbm,c697a78604,unknown,42,a6fe1e0423e6b1e2,48,,0.86054,0.12353,1.26498,,,,,,,
+2026-12-17T18:34:01,ablation,c697a78604,unknown,42,,48,"Do price and event features improve forecasts, and for which item types?",,,,8.79576,,,,,,
+2026-12-17T18:34:13,uncertainty,c697a78604,unknown,42,,48,,,,,,0.78023,0.78555,cost-optimal (P75),,,
+2026-12-17T18:34:26,final_test,c697a78604,unknown,42,e1c8ac4df3475ea9,48,,,,,,,,,0.72443,35.32062,0.80721

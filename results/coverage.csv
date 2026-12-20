@@ -1,0 +1,4 @@
+segment_type,segment,method,n,coverage,target,avg_width
+overall,all,raw_quantile,8650,0.7802312138728323,0.8,3.276012665409032
+overall,all,conformal_global,8650,0.7855491329479769,0.8,3.2799452396591438
+overall,all,conformal_by_bucket,8650,0.8006936416184971,0.8,3.3850053404526204

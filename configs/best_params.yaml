@@ -1,0 +1,8 @@
+bagging_fraction: 0.9041986740582306
+feature_fraction: 0.9828160165372797
+lambda_l1: 0.002458603276328005
+lambda_l2: 0.5456725485601477
+learning_rate: 0.13532030647336643
+min_data_in_leaf: 68
+num_leaves: 22
+tweedie_variance_power: 1.1880304987479202

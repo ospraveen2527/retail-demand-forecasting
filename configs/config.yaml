@@ -1,0 +1,78 @@
+# Central configuration. Every stage reads this file; nothing is hard-coded elsewhere.
+seed: 42
+horizon: 28
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  models: models
+  results: results
+
+data:
+  source: synthetic          # "synthetic" (self-contained demo) or "m5" (real Kaggle files in data/raw)
+  # Scale-down rule (Phase 0): if RAM < 16 GB use one state or a few stores.
+  states: null               # e.g. [CA]
+  stores: null               # e.g. [CA_1, CA_2, CA_3]
+  max_items_per_store: null  # e.g. 300
+  synthetic:
+    n_items: 36
+    n_days: 760
+    stores: [CA_1, CA_2, CA_3]
+    seed: 7
+
+cleaning:
+  stockout_min_zero_run: 14       # zero-run length that flags a stock-out for fast sellers
+  stockout_min_mean: 2.0          # only items selling >= this many units/day on average
+  mask_stockouts_in_training: true
+
+cv:
+  n_folds: 3
+  stride_days: 56                 # distance between validation windows
+  # final 28 days are the untouched test set, evaluated once (see results/.final_test_done)
+
+features:
+  shift: 28                       # every sales-derived feature is shifted by >= horizon (leak-free)
+  lags: [28, 35, 42, 56]
+  rolling_windows: [7, 14, 30, 60, 180]
+  group_windows: [7, 28]
+  zero_share_window: 28
+
+model:
+  n_estimators: 600
+  early_stopping_rounds: 40
+  params:
+    objective: tweedie
+    tweedie_variance_power: 1.2
+    metric: rmse
+    learning_rate: 0.06
+    num_leaves: 63
+    min_data_in_leaf: 50
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 1
+    lambda_l1: 0.0
+    lambda_l2: 0.1
+    verbosity: -1
+    num_threads: 0
+    deterministic: true
+    force_row_wise: true
+  tuning:
+    n_trials: 12
+    n_folds_used: 2
+
+uncertainty:
+  quantiles: [0.1, 0.5, 0.9]
+  n_estimators: 250
+  conformal_alpha: 0.2            # 80% interval
+  zero_share_bins: [0.3, 0.6]     # <0.3 fast, 0.3-0.6 medium, >0.6 intermittent
+
+cost:
+  stockout_per_unit: 3.0          # lost margin per unit of unmet demand
+  overstock_per_unit: 1.0         # holding/waste cost per unit left over
+
+analysis:
+  cold_start_days: 90
+
+monitoring:
+  rolling_weeks: 2
+  sigma: 2.0
